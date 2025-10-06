@@ -1,0 +1,43 @@
+{
+  "name": "ticket-to-ride-extension",
+  "version": "1.0.0",
+  "description": "Browser extension for ticket-to-ride site manipulation",
+  "scripts": {
+    "build": "node scripts/generateIcons.js && webpack --mode production",
+    "build:dev": "node scripts/generateIcons.js && webpack --mode development",
+    "dev": "webpack --mode development --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "process-game": "ts-node --project tsconfig.scripts.json scripts/processGame.ts",
+    "generate-icons": "node scripts/generateIcons.js",
+    "lint": "eslint src --ext .ts --fix",
+    "format": "prettier --write 'src/**/*.ts'"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "dom-manipulation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.12.7",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "copy-webpack-plugin": "^12.0.2",
+    "eslint": "^9.37.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "jsdom": "^24.0.0",
+    "prettier": "^3.6.2",
+    "sharp": "^0.34.4",
+    "ts-jest": "^29.1.2",
+    "ts-loader": "^9.5.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
