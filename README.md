@@ -11,7 +11,8 @@ A browser extension that tracks opponent cards in Ticket to Ride games on Board 
 - 🎮 **Real-time card tracking** - Automatically tracks opponent cards as they draw and play
 - 🃏 **Visible vs Hidden cards** - Distinguishes between known (visible) and unknown (hidden) cards
 - 🚂 **Route claiming** - Updates card counts when players claim routes
-- 📊 **Summary view** - Shows total, known, and unknown cards for each opponent
+- 📊 **Card tooltips** - Hover over player card icons to see their card breakdown with visual card images
+- 💬 **Console logging** - Real-time summaries in browser console for debugging
 
 ## Installation
 

@@ -4,6 +4,7 @@ import {
 } from "./utils/players";
 import { LogObserver } from "./utils/log-observer";
 import { CardTracker } from "./utils/card-tracker";
+import { TooltipManager } from "./ui/tooltip-manager";
 
 console.log("🎮 Ticket to Ride Extension: Content script loaded");
 
@@ -66,9 +67,15 @@ function init() {
     console.log("👀 Log observer started - watching for game actions...");
     console.log("📊 Initial card summary:", cardTracker.getSummary());
 
+    // Initialize tooltip manager
+    const tooltipManager = new TooltipManager(cardTracker);
+    tooltipManager.start();
+    console.log("🎯 Tooltip manager started - hover over player card icons!");
+
     // Cleanup on page unload
     window.addEventListener("beforeunload", () => {
       logObserver.stop();
+      tooltipManager.stop();
     });
   }, 1000);
 }
