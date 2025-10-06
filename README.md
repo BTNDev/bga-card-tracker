@@ -1,5 +1,9 @@
 # Ticket to Ride Card Tracker
 
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)
+![Version](https://img.shields.io/badge/version-1.0.0-green.svg)
+
 A browser extension that tracks opponent cards in Ticket to Ride games on Board Game Arena. Built with TypeScript.
 
 ## Features
