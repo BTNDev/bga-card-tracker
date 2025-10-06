@@ -81,7 +81,6 @@ export class LogObserver {
       return;
     }
 
-
     this.processedHashes.add(logEntry.hash);
     this.onNewLog(logEntry);
   }

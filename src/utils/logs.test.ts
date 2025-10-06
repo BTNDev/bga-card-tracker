@@ -143,7 +143,7 @@ describe("Log processing", () => {
       expect(result).not.toBeNull();
       expect(result?.playerName).toBe("You");
       expect(result?.action).toBe("draw_visible");
-      expect(result?.cards).toContain("red")
+      expect(result?.cards).toContain("red");
       expect(result?.cardCount).toBe(1);
     });
 

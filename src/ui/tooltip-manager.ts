@@ -1,5 +1,5 @@
-import { CardTooltip } from './tooltip';
-import { CardTracker } from '../utils/card-tracker';
+import { CardTooltip } from "./tooltip";
+import { CardTracker } from "../utils/card-tracker";
 
 /**
  * Manages tooltip interactions for player card icons
@@ -27,7 +27,7 @@ export class TooltipManager {
       this.attachToExistingIcons();
     });
 
-    const playerBoardsContainer = document.getElementById('player_boards');
+    const playerBoardsContainer = document.getElementById("player_boards");
     if (playerBoardsContainer) {
       this.observer.observe(playerBoardsContainer, {
         childList: true,
@@ -53,22 +53,22 @@ export class TooltipManager {
    */
   private attachToExistingIcons(): void {
     // Find all player boards
-    const playerBoards = document.querySelectorAll('.player-board');
+    const playerBoards = document.querySelectorAll(".player-board");
 
     playerBoards.forEach((board) => {
       // Get player ID from the board
-      const playerId = board.id.replace('overall_player_board_', '');
+      const playerId = board.id.replace("overall_player_board_", "");
       if (!playerId) return;
 
       // Find the train car card icon for this player
-      const cardIcon = board.querySelector('.train-car-card-icon');
+      const cardIcon = board.querySelector(".train-car-card-icon");
       if (!cardIcon) return;
 
       // Skip if already attached
       if (this.observedElements.has(cardIcon)) return;
 
       // Get player name
-      const nameElement = board.querySelector('.player-name a');
+      const nameElement = board.querySelector(".player-name a");
       const playerName = nameElement?.textContent?.trim();
       if (!playerName) return;
 
@@ -82,14 +82,14 @@ export class TooltipManager {
    * Attaches tooltip event listeners to an icon
    */
   private attachTooltip(element: HTMLElement, playerName: string): void {
-    element.addEventListener('mouseenter', () => {
+    element.addEventListener("mouseenter", () => {
       const player = this.cardTracker.getPlayer(playerName);
       if (player) {
         this.tooltip.show(player, element);
       }
     });
 
-    element.addEventListener('mouseleave', () => {
+    element.addEventListener("mouseleave", () => {
       this.tooltip.hide();
     });
   }

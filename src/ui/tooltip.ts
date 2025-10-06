@@ -1,4 +1,4 @@
-import { Player } from '../types';
+import { Player } from "../types";
 
 /**
  * Creates and manages a tooltip that displays player card information
@@ -15,8 +15,8 @@ export class CardTooltip {
    * Creates the tooltip element and adds it to the DOM
    */
   private createTooltip(): void {
-    this.tooltip = document.createElement('div');
-    this.tooltip.id = 'ttr-card-tooltip';
+    this.tooltip = document.createElement("div");
+    this.tooltip.id = "ttr-card-tooltip";
     this.tooltip.style.cssText = `
       position: fixed;
       z-index: 10000;
@@ -56,7 +56,7 @@ export class CardTooltip {
     this.positionTooltip(targetElement);
 
     // Show tooltip with fade-in
-    this.tooltip.style.opacity = '1';
+    this.tooltip.style.opacity = "1";
   }
 
   /**
@@ -68,7 +68,7 @@ export class CardTooltip {
     // Add slight delay before hiding
     this.hideTimeout = window.setTimeout(() => {
       if (this.tooltip) {
-        this.tooltip.style.opacity = '0';
+        this.tooltip.style.opacity = "0";
       }
     }, 100);
   }
@@ -85,7 +85,7 @@ export class CardTooltip {
 
     Object.entries(cards).forEach(([color, count]) => {
       if (count > 0) {
-        if (color === 'unknown') {
+        if (color === "unknown") {
           unknownCount = count;
         } else {
           knownCards.push([color, count]);
@@ -107,7 +107,6 @@ export class CardTooltip {
 
       knownCards.forEach(([color, count]) => {
         const cardIcon = this.getCardIcon(color);
-        const colorName = color.charAt(0).toUpperCase() + color.slice(1);
         html += `<div style="margin: 2px 0; display: flex; align-items: center;">${cardIcon}<strong>${count}</strong></div>`;
       });
 
@@ -115,7 +114,7 @@ export class CardTooltip {
         html += `<div style="margin: 2px 0; display: flex; align-items: center;"><div class="icon train-car-card-icon" style="display: inline-block; vertical-align: middle; margin-right: 6px;"></div><strong>${unknownCount}</strong></div>`;
       }
 
-      html += '</div>';
+      html += "</div>";
     }
 
     return html;
@@ -126,17 +125,17 @@ export class CardTooltip {
    */
   private getCardIcon(color: string): string {
     const colorCodeMap: Record<string, string> = {
-      locomotive: '0',
-      pink: '1',
-      white: '2',
-      blue: '3',
-      yellow: '4',
-      orange: '5',
-      black: '6',
-      red: '7',
-      green: '8',
+      locomotive: "0",
+      pink: "1",
+      white: "2",
+      blue: "3",
+      yellow: "4",
+      orange: "5",
+      black: "6",
+      red: "7",
+      green: "8",
     };
-    const colorCode = colorCodeMap[color] || '0';
+    const colorCode = colorCodeMap[color] || "0";
     return `<div class="train-car-color icon" data-color="${colorCode}" style="display: inline-block; vertical-align: middle; margin-right: 6px;"></div>`;
   }
 

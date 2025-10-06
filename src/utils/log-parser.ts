@@ -1,5 +1,4 @@
 import { CardColor } from "../types";
-import { getLoggedInPlayerName } from "./players";
 
 export interface LogEntry {
   playerName: string;
@@ -54,16 +53,15 @@ function extractPlayerName(logElement: Element): string {
  * Parses a log entry to extract action information
  */
 export function parseLogEntry(logElement: Element): LogEntry | null {
-  
   const roundedBox = logElement.querySelector(".roundedbox");
-  
+
   if (!roundedBox) return null;
   const rawText = roundedBox.textContent?.trim() || "";
-  
+
   let playerName = extractPlayerName(logElement);
 
-  if(!playerName && rawText.includes("You")) {
-    playerName = "You"
+  if (!playerName && rawText.includes("You")) {
+    playerName = "You";
   }
 
   if (!playerName) return null;
@@ -86,7 +84,9 @@ export function parseLogEntry(logElement: Element): LogEntry | null {
   }
 
   // Check for drawing visible cards
-  const colorIcons = roundedBox.querySelectorAll(".train-car-color[data-color]");
+  const colorIcons = roundedBox.querySelectorAll(
+    ".train-car-color[data-color]",
+  );
   if (colorIcons.length > 0 && rawText.match(/takes?/)) {
     const drawnCards: CardColor[] = [];
     colorIcons.forEach((icon) => {

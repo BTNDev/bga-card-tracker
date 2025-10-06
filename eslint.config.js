@@ -1,6 +1,7 @@
 const js = require('@eslint/js');
 const tsPlugin = require('@typescript-eslint/eslint-plugin');
 const tsParser = require('@typescript-eslint/parser');
+const globals = require('globals');
 
 module.exports = [
   js.configs.recommended,
@@ -13,24 +14,10 @@ module.exports = [
         sourceType: 'module',
       },
       globals: {
-        console: 'readonly',
-        document: 'readonly',
-        window: 'readonly',
-        chrome: 'readonly',
-        setTimeout: 'readonly',
-        MutationObserver: 'readonly',
-        Element: 'readonly',
-        // Jest globals
-        describe: 'readonly',
-        it: 'readonly',
-        expect: 'readonly',
-        beforeEach: 'readonly',
-        beforeAll: 'readonly',
-        afterEach: 'readonly',
-        afterAll: 'readonly',
-        jest: 'readonly',
-        // Node.js globals
-        __dirname: 'readonly',
+        ...globals.browser,
+        ...globals.webextensions,
+        ...globals.jest,
+        ...globals.node, // for __dirname in tests
       },
     },
     plugins: {
