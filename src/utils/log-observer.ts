@@ -1,4 +1,4 @@
-import { parseLogEntry, type LogEntry } from './log-parser';
+import { parseLogEntry, type LogEntry } from "./log-parser";
 
 /**
  * Log observer class to watch for new log entries
@@ -9,7 +9,10 @@ export class LogObserver {
   private onNewLog: (log: LogEntry) => void;
   private loggedInPlayerName: string | null;
 
-  constructor(onNewLog: (log: LogEntry) => void, loggedInPlayerName: string | null = null) {
+  constructor(
+    onNewLog: (log: LogEntry) => void,
+    loggedInPlayerName: string | null = null,
+  ) {
     this.onNewLog = onNewLog;
     this.loggedInPlayerName = loggedInPlayerName;
   }
@@ -18,9 +21,9 @@ export class LogObserver {
    * Starts observing the logs container
    */
   start(): void {
-    const logsContainer = document.getElementById('logs');
+    const logsContainer = document.getElementById("logs");
     if (!logsContainer) {
-      console.error('Logs container not found');
+      console.error("Logs container not found");
       return;
     }
 
@@ -30,9 +33,9 @@ export class LogObserver {
     // Watch for new logs
     this.observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
-        if (mutation.type === 'childList') {
+        if (mutation.type === "childList") {
           mutation.addedNodes.forEach((node) => {
-            if (node instanceof Element && node.classList.contains('log')) {
+            if (node instanceof Element && node.classList.contains("log")) {
               this.processLog(node);
             }
           });
@@ -61,7 +64,7 @@ export class LogObserver {
    * Logs are processed in reverse order (oldest first) since newest logs appear first in DOM
    */
   private processExistingLogs(container: Element): void {
-    const logElements = Array.from(container.querySelectorAll('.log'));
+    const logElements = Array.from(container.querySelectorAll(".log"));
     // Reverse the array to process oldest logs first
     logElements.reverse().forEach((logEl) => this.processLog(logEl));
   }
@@ -79,7 +82,10 @@ export class LogObserver {
     }
 
     // Skip logs for the logged-in player (they know their own cards)
-    if (this.loggedInPlayerName && logEntry.playerName === this.loggedInPlayerName) {
+    if (
+      this.loggedInPlayerName &&
+      logEntry.playerName === this.loggedInPlayerName
+    ) {
       return;
     }
 

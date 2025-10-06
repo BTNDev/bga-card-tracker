@@ -1,15 +1,15 @@
-import { LogObserver} from './log-observer';
-import { parseLogEntry, type LogEntry } from './log-parser';
-import * as fs from 'fs';
-import * as path from 'path';
+import { LogObserver } from "./log-observer";
+import { parseLogEntry, type LogEntry } from "./log-parser";
+import * as fs from "fs";
+import * as path from "path";
 
-describe('Log processing', () => {
+describe("Log processing", () => {
   let exampleLogsHTML: string;
 
   beforeAll(() => {
     exampleLogsHTML = fs.readFileSync(
-      path.join(__dirname, '../mocks/mockLogs.html'),
-      'utf-8'
+      path.join(__dirname, "../mocks/mockLogs.html"),
+      "utf-8",
     );
   });
 
@@ -17,15 +17,15 @@ describe('Log processing', () => {
     document.body.innerHTML = exampleLogsHTML;
   });
 
-  describe('parseLogEntry', () => {
-    it('should parse hidden card draw', () => {
+  describe("parseLogEntry", () => {
+    it("should parse hidden card draw", () => {
       // Find a log with hidden card draw
-      const logs = document.querySelectorAll('.log');
+      const logs = document.querySelectorAll(".log");
       let hiddenCardLog: Element | null = null;
 
       for (const log of Array.from(logs)) {
-        const text = log.textContent || '';
-        if (text.includes('takes') && text.includes('hidden train car card')) {
+        const text = log.textContent || "";
+        if (text.includes("takes") && text.includes("hidden train car card")) {
           hiddenCardLog = log;
           break;
         }
@@ -35,20 +35,24 @@ describe('Log processing', () => {
       const result = parseLogEntry(hiddenCardLog!);
 
       expect(result).not.toBeNull();
-      expect(result?.action).toBe('draw_hidden');
+      expect(result?.action).toBe("draw_hidden");
       expect(result?.cardCount).toBeGreaterThan(0);
       expect(result?.playerName).toBeTruthy();
       expect(result?.hash).toBeTruthy();
     });
 
-    it('should parse visible card draw', () => {
-      const logs = document.querySelectorAll('.log');
+    it("should parse visible card draw", () => {
+      const logs = document.querySelectorAll(".log");
       let visibleCardLog: Element | null = null;
 
       for (const log of Array.from(logs)) {
-        const hasColorIcon = log.querySelector('.train-car-color[data-color]');
-        const text = log.textContent || '';
-        if (hasColorIcon && text.includes('takes') && !text.includes('hidden')) {
+        const hasColorIcon = log.querySelector(".train-car-color[data-color]");
+        const text = log.textContent || "";
+        if (
+          hasColorIcon &&
+          text.includes("takes") &&
+          !text.includes("hidden")
+        ) {
           visibleCardLog = log;
           break;
         }
@@ -58,19 +62,22 @@ describe('Log processing', () => {
       const result = parseLogEntry(visibleCardLog!);
 
       expect(result).not.toBeNull();
-      expect(result?.action).toBe('draw_visible');
+      expect(result?.action).toBe("draw_visible");
       expect(result?.cardColor).toBeDefined();
       expect(result?.cardCount).toBe(1);
       expect(result?.playerName).toBeTruthy();
     });
 
-    it('should parse route claim', () => {
-      const logs = document.querySelectorAll('.log');
+    it("should parse route claim", () => {
+      const logs = document.querySelectorAll(".log");
       let routeLog: Element | null = null;
 
       for (const log of Array.from(logs)) {
-        const text = log.textContent || '';
-        if (text.includes('gains') && text.includes('point(s) by claiming route')) {
+        const text = log.textContent || "";
+        if (
+          text.includes("gains") &&
+          text.includes("point(s) by claiming route")
+        ) {
           routeLog = log;
           break;
         }
@@ -80,13 +87,13 @@ describe('Log processing', () => {
       const result = parseLogEntry(routeLog!);
 
       expect(result).not.toBeNull();
-      expect(result?.action).toBe('claim_route');
+      expect(result?.action).toBe("claim_route");
       expect(result?.cardCount).toBeGreaterThan(0);
       expect(result?.playerName).toBeTruthy();
     });
 
-    it('should generate consistent hashes for same content', () => {
-      const logs = document.querySelectorAll('.log');
+    it("should generate consistent hashes for same content", () => {
+      const logs = document.querySelectorAll(".log");
       const firstLog = logs[0];
 
       const result1 = parseLogEntry(firstLog);
@@ -96,8 +103,8 @@ describe('Log processing', () => {
     });
   });
 
-  describe('LogObserver', () => {
-    it('should process existing logs on start', () => {
+  describe("LogObserver", () => {
+    it("should process existing logs on start", () => {
       const processedLogs: LogEntry[] = [];
       const observer = new LogObserver((log) => {
         processedLogs.push(log);
@@ -110,7 +117,7 @@ describe('Log processing', () => {
       observer.stop();
     });
 
-    it('should not process the same log twice', () => {
+    it("should not process the same log twice", () => {
       const processedLogs: LogEntry[] = [];
       const observer = new LogObserver((log) => {
         processedLogs.push(log);
@@ -126,8 +133,8 @@ describe('Log processing', () => {
       expect(processedLogs.length).toBe(initialCount);
     });
 
-    it('should detect new logs added to DOM', (done) => {
-      const logsContainer = document.getElementById('logs');
+    it("should detect new logs added to DOM", (done) => {
+      const logsContainer = document.getElementById("logs");
       expect(logsContainer).not.toBeNull();
 
       const processedLogs: LogEntry[] = [];
@@ -135,8 +142,8 @@ describe('Log processing', () => {
         processedLogs.push(log);
 
         // Check if the new log was processed
-        if (log.rawText.includes('Test new log')) {
-          expect(log.playerName).toBe('TestPlayer');
+        if (log.rawText.includes("Test new log")) {
+          expect(log.playerName).toBe("TestPlayer");
           observer.stop();
           done();
         }
@@ -146,8 +153,8 @@ describe('Log processing', () => {
 
       // Add a new log
       setTimeout(() => {
-        const newLog = document.createElement('div');
-        newLog.className = 'log';
+        const newLog = document.createElement("div");
+        newLog.className = "log";
         newLog.innerHTML = `
           <div class="roundedbox">
             <span class="playername" style="color: #ff0000">TestPlayer</span>

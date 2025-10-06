@@ -1,4 +1,4 @@
-import { Player, CardCounts } from '../types';
+import { Player, CardCounts } from "../types";
 
 /**
  * Creates an empty card counts object with all colors set to 0
@@ -24,14 +24,14 @@ function createEmptyCardCounts(): CardCounts {
  */
 export function extractPlayers(): Player[] {
   const players: Player[] = [];
-  const playerBoards = document.querySelectorAll('.player-board');
+  const playerBoards = document.querySelectorAll(".player-board");
 
   playerBoards.forEach((board) => {
-    const playerId = board.id.replace('overall_player_board_', '');
-    const playerColor = board.getAttribute('data-player-color') || '';
+    const playerId = board.id.replace("overall_player_board_", "");
+    const playerColor = board.getAttribute("data-player-color") || "";
 
-    const nameElement = board.querySelector('.player-name a');
-    const playerName = nameElement?.textContent?.trim() || '';
+    const nameElement = board.querySelector(".player-name a");
+    const playerName = nameElement?.textContent?.trim() || "";
 
     if (playerId && playerName) {
       players.push({
