@@ -84,7 +84,7 @@ export class TooltipManager {
   private attachTooltip(element: HTMLElement, playerName: string): void {
     element.addEventListener('mouseenter', () => {
       const player = this.cardTracker.getPlayer(playerName);
-      if (player && !player.loggedIn) {
+      if (player) {
         this.tooltip.show(player, element);
       }
     });

@@ -1,11 +1,11 @@
 import { CardColor } from "../types";
+import { getLoggedInPlayerName } from "./players";
 
 export interface LogEntry {
   playerName: string;
   action: "draw_hidden" | "draw_visible" | "claim_route" | "unknown";
-  cardColor?: CardColor;
+  cards?: CardColor[]; // Cards drawn or used (for draw_visible and claim_route)
   cardCount?: number;
-  routeCards?: CardColor[]; // For claim_route: array of card colors used
   rawText: string;
   hash: string;
 }
@@ -54,16 +54,20 @@ function extractPlayerName(logElement: Element): string {
  * Parses a log entry to extract action information
  */
 export function parseLogEntry(logElement: Element): LogEntry | null {
-  const playerName = extractPlayerName(logElement);
+  
+  const roundedBox = logElement.querySelector(".roundedbox");
+  
+  if (!roundedBox) return null;
+  const rawText = roundedBox.textContent?.trim() || "";
+  
+  let playerName = extractPlayerName(logElement);
+
+  if(!playerName && rawText.includes("You")) {
+    playerName = "You"
+  }
+
   if (!playerName) return null;
 
-  const roundedBox = logElement.querySelector(".roundedbox");
-  if (!roundedBox) return null;
-
-  const rawText = roundedBox.textContent?.trim() || "";
-
-  // Include log ID in hash to differentiate identical actions
-  // Even though IDs can shift, each DOM element is unique at processing time
   const logId = logElement.id || "";
   const hash = hashString(rawText + logId);
 
@@ -75,26 +79,31 @@ export function parseLogEntry(logElement: Element): LogEntry | null {
     return {
       playerName,
       action: "draw_hidden",
-      cardCount: parseInt(hiddenCardMatch[1], 10),
+      cardCount: hiddenCardMatch[1] ? parseInt(hiddenCardMatch[1], 10) : 1,
       rawText,
       hash,
     };
   }
 
   // Check for drawing visible cards
-  const colorIcon = roundedBox.querySelector(".train-car-color[data-color]");
-  if (colorIcon && rawText.includes("takes")) {
-    const colorCode = colorIcon.getAttribute("data-color");
-    if (colorCode) {
-      return {
-        playerName,
-        action: "draw_visible",
-        cardColor: mapColorToCardColor(colorCode),
-        cardCount: 1,
-        rawText,
-        hash,
-      };
-    }
+  const colorIcons = roundedBox.querySelectorAll(".train-car-color[data-color]");
+  if (colorIcons.length > 0 && rawText.match(/takes?/)) {
+    const drawnCards: CardColor[] = [];
+    colorIcons.forEach((icon) => {
+      const colorCode = icon.getAttribute("data-color");
+      if (colorCode) {
+        drawnCards.push(mapColorToCardColor(colorCode));
+      }
+    });
+
+    return {
+      playerName,
+      action: "draw_visible",
+      cardCount: drawnCards.length,
+      cards: drawnCards,
+      rawText,
+      hash,
+    };
   }
 
   // Check for claiming routes (uses cards)
@@ -105,20 +114,20 @@ export function parseLogEntry(logElement: Element): LogEntry | null {
     const colorIcons = roundedBox.querySelectorAll(
       ".train-car-color[data-color]",
     );
-    const routeCards: CardColor[] = [];
+    const usedCards: CardColor[] = [];
 
     colorIcons.forEach((icon) => {
       const colorCode = icon.getAttribute("data-color");
       if (colorCode) {
-        routeCards.push(mapColorToCardColor(colorCode));
+        usedCards.push(mapColorToCardColor(colorCode));
       }
     });
 
     return {
       playerName,
       action: "claim_route",
-      cardCount: routeCards.length,
-      routeCards,
+      cardCount: usedCards.length,
+      cards: usedCards,
       rawText,
       hash,
     };

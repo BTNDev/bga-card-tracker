@@ -41,9 +41,8 @@ function init() {
       console.log("📝 Log processed:", {
         player: log.playerName,
         action: log.action,
-        cardColor: log.cardColor,
-        cardCount: log.cardCount,
-        routeCards: log.routeCards,
+        cardCount: log.cards?.length ?? 0,
+        cards: log.cards,
         text:
           log.rawText.substring(0, 100) +
           (log.rawText.length > 100 ? "..." : ""),

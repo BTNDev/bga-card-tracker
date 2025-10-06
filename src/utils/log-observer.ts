@@ -81,13 +81,6 @@ export class LogObserver {
       return;
     }
 
-    // Skip logs for the logged-in player (they know their own cards)
-    if (
-      this.loggedInPlayerName &&
-      logEntry.playerName === this.loggedInPlayerName
-    ) {
-      return;
-    }
 
     this.processedHashes.add(logEntry.hash);
     this.onNewLog(logEntry);

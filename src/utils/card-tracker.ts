@@ -1,5 +1,6 @@
 import { Player, CardColor } from "../types";
 import { LogEntry } from "./log-parser";
+import { getLoggedInPlayerName } from "./players";
 
 /**
  * Card tracking state manager
@@ -31,7 +32,11 @@ export class CardTracker {
    * Process a log entry and update player card counts
    */
   processLog(log: LogEntry): void {
-    const player = this.players.get(log.playerName);
+    let player = this.players.get(log.playerName);
+    if (log.playerName === "You") {
+      player = this.players.get(getLoggedInPlayerName([...this.players.values()])!)
+    }
+
     if (!player) {
       console.warn(`Player "${log.playerName}" not found in tracker`);
       return;
@@ -42,13 +47,15 @@ export class CardTracker {
         this.addHiddenCards(player, log.cardCount || 1);
         break;
       case "draw_visible":
-        if (log.cardColor) {
-          this.addVisibleCard(player, log.cardColor);
+        if (log.cards && log.cards.length > 0) {
+          log.cards.forEach((color) => {
+            this.addVisibleCard(player, color);
+          });
         }
         break;
       case "claim_route":
-        if (log.routeCards && log.routeCards.length > 0) {
-          this.removeCardsForRoute(player, log.routeCards);
+        if (log.cards && log.cards.length > 0) {
+          this.removeCardsForRoute(player, log.cards);
         }
         break;
     }
@@ -78,7 +85,7 @@ export class CardTracker {
     // Calculate total cards before removal
     const totalCardsBefore = Object.values(player.cards).reduce(
       (sum, count) => sum + count,
-      0,
+      0
     );
 
     // Count locomotives and determine the primary color
@@ -97,7 +104,7 @@ export class CardTracker {
     const primaryColor = Object.entries(colorCounts).reduce(
       (max, [color, count]) =>
         count > (max.count || 0) ? { color: color as CardColor, count } : max,
-      { color: undefined as CardColor | undefined, count: 0 },
+      { color: undefined as CardColor | undefined, count: 0 }
     ).color;
 
     const totalCards = routeCards.length;
@@ -106,7 +113,7 @@ export class CardTracker {
     // Check if player has enough cards total
     if (totalCardsBefore < totalCards) {
       console.error(
-        `❌ ERROR: ${player.name} trying to use ${totalCards} cards but only has ${totalCardsBefore}`,
+        `❌ ERROR: ${player.name} trying to use ${totalCards} cards but only has ${totalCardsBefore}`
       );
       console.error(`  Route cards: [${routeCards.join(", ")}]`);
       console.error(`  Player's hand:`, player.cards);
@@ -126,7 +133,7 @@ export class CardTracker {
       const availablePrimaryColor = player.cards[primaryColor];
       const primaryColorToRemove = Math.min(
         primaryColorCount,
-        availablePrimaryColor,
+        availablePrimaryColor
       );
       player.cards[primaryColor] -= primaryColorToRemove;
       removedFromKnown += primaryColorToRemove;
@@ -137,19 +144,19 @@ export class CardTracker {
     if (remainingToRemove > 0) {
       player.cards.unknown = Math.max(
         0,
-        player.cards.unknown - remainingToRemove,
+        player.cards.unknown - remainingToRemove
       );
     }
 
     // Check if we removed more cards than available
     const totalCardsAfter = Object.values(player.cards).reduce(
       (sum, count) => sum + count,
-      0,
+      0
     );
     const cardsRemoved = totalCardsBefore - totalCardsAfter;
     if (cardsRemoved < totalCards) {
       console.warn(
-        `⚠️  WARNING: ${player.name} should have removed ${totalCards} cards but only removed ${cardsRemoved}`,
+        `⚠️  WARNING: ${player.name} should have removed ${totalCards} cards but only removed ${cardsRemoved}`
       );
     }
   }

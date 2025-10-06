@@ -71,8 +71,8 @@ describe("CardTracker", () => {
       const log: LogEntry = {
         playerName: "Bob",
         action: "draw_visible",
-        cardColor: "red",
         cardCount: 1,
+        cards: ["red"],
         rawText: "takes red card",
         hash: "test2",
       };
@@ -88,8 +88,8 @@ describe("CardTracker", () => {
       tracker.processLog({
         playerName: "Alice",
         action: "draw_visible",
-        cardColor: "blue",
         cardCount: 1,
+        cards: ["blue"],
         rawText: "",
         hash: "a",
       });
@@ -97,14 +97,30 @@ describe("CardTracker", () => {
       tracker.processLog({
         playerName: "Alice",
         action: "draw_visible",
-        cardColor: "blue",
         cardCount: 1,
+        cards: ["blue"],
         rawText: "",
         hash: "b",
       });
 
       const alice = tracker.getPlayer("Alice");
       expect(alice?.cards.blue).toBe(2);
+    });
+
+    it("should handle drawing 2 cards at once", () => {
+      tracker.processLog({
+        playerName: "Bob",
+        action: "draw_visible",
+        cardCount: 2,
+        cards: ["red", "blue"],
+        rawText: "You take 2 cards",
+        hash: "c",
+      });
+
+      const bob = tracker.getPlayer("Bob");
+      expect(bob?.cards.red).toBe(1);
+      expect(bob?.cards.blue).toBe(1);
+      expect(bob?.cards.unknown).toBe(4); // unchanged
     });
   });
 
@@ -118,7 +134,7 @@ describe("CardTracker", () => {
         playerName: "Alice",
         action: "claim_route",
         cardCount: 3,
-        routeCards: ["red", "red", "red"],
+        cards: ["red", "red", "red"],
         rawText: "claims route with 3 red",
         hash: "test3",
       };
@@ -138,7 +154,7 @@ describe("CardTracker", () => {
         playerName: "Alice",
         action: "claim_route",
         cardCount: 4,
-        routeCards: ["red", "red", "red", "red"],
+        cards: ["red", "red", "red", "red"],
         rawText: "claims route with 4 red",
         hash: "test4",
       };
@@ -158,7 +174,7 @@ describe("CardTracker", () => {
         playerName: "Bob",
         action: "claim_route",
         cardCount: 3,
-        routeCards: ["blue", "blue", "locomotive"],
+        cards: ["blue", "blue", "locomotive"],
         rawText: "claims route",
         hash: "test5",
       };
@@ -180,7 +196,7 @@ describe("CardTracker", () => {
         playerName: "Bob",
         action: "claim_route",
         cardCount: 3,
-        routeCards: ["blue", "blue", "locomotive"],
+        cards: ["blue", "blue", "locomotive"],
         rawText: "claims route",
         hash: "test6",
       };
@@ -200,7 +216,7 @@ describe("CardTracker", () => {
         playerName: "Alice",
         action: "claim_route",
         cardCount: 3,
-        routeCards: ["locomotive", "locomotive", "locomotive"],
+        cards: ["locomotive", "locomotive", "locomotive"],
         rawText: "claims route",
         hash: "test7",
       };

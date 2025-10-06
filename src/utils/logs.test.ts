@@ -63,8 +63,9 @@ describe("Log processing", () => {
 
       expect(result).not.toBeNull();
       expect(result?.action).toBe("draw_visible");
-      expect(result?.cardColor).toBeDefined();
-      expect(result?.cardCount).toBe(1);
+      expect(result?.cards).toBeDefined();
+      expect(result?.cards?.length).toBeGreaterThanOrEqual(1);
+      expect(result?.cardCount).toBeGreaterThanOrEqual(1);
       expect(result?.playerName).toBeTruthy();
     });
 
@@ -100,6 +101,75 @@ describe("Log processing", () => {
       const result2 = parseLogEntry(firstLog);
 
       expect(result1?.hash).toBe(result2?.hash);
+    });
+
+    it("should parse 'You take hidden' as visible cards (2 cards drawn)", () => {
+      const logElement = document.createElement("div");
+      logElement.className = "log";
+      logElement.id = "log_test_you_draw_2";
+      logElement.innerHTML = `
+        <div class="roundedbox">
+          You take hidden train car card(s) 
+          <div class="train-car-color icon" data-color="5"></div>
+          <div class="train-car-color icon" data-color="4"></div>
+          </div><div class="timestamp">20:48</div>
+        </div>
+      `;
+
+      const result = parseLogEntry(logElement);
+
+      expect(result).not.toBeNull();
+      expect(result?.playerName).toBe("You");
+      expect(result?.action).toBe("draw_visible");
+      expect(result?.cards).toHaveLength(2);
+      expect(result?.cards).toContain("orange");
+      expect(result?.cards).toContain("yellow");
+      expect(result?.cardCount).toBe(2);
+    });
+
+    it("should parse 'You take hidden train car card' without number as visible", () => {
+      const logElement = document.createElement("div");
+      logElement.className = "log";
+      logElement.id = "log_test_you_draw_hidden_no_num";
+      logElement.innerHTML = `
+        <div class="roundedbox">
+          You take hidden train car card(s)
+          <div class="train-car-color icon" data-color="7"></div>
+        </div>
+      `;
+
+      const result = parseLogEntry(logElement);
+
+      expect(result).not.toBeNull();
+      expect(result?.playerName).toBe("You");
+      expect(result?.action).toBe("draw_visible");
+      expect(result?.cards).toContain("red")
+      expect(result?.cardCount).toBe(1);
+    });
+
+    it("should parse route claim with cards array", () => {
+      const logs = document.querySelectorAll(".log");
+      let routeLog: Element | null = null;
+
+      for (const log of Array.from(logs)) {
+        const text = log.textContent || "";
+        if (
+          text.includes("gains") &&
+          text.includes("point(s) by claiming route")
+        ) {
+          routeLog = log;
+          break;
+        }
+      }
+
+      expect(routeLog).not.toBeNull();
+      const result = parseLogEntry(routeLog!);
+
+      expect(result).not.toBeNull();
+      expect(result?.action).toBe("claim_route");
+      expect(result?.cards).toBeDefined();
+      expect(result?.cards?.length).toBeGreaterThan(0);
+      expect(result?.cardCount).toBe(result?.cards?.length);
     });
   });
 
