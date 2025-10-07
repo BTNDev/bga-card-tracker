@@ -30,7 +30,7 @@ export class CardTooltip {
       opacity: 0;
       transition: opacity 0.2s ease-in-out;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      min-width: 180px;
+      min-width: 60px;
       max-width: 300px;
     `;
     document.body.appendChild(this.tooltip);
