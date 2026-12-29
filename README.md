@@ -1,12 +1,19 @@
-# Ticket to Ride Card Tracker
+# BGA Card Tracker
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)
 ![Version](https://img.shields.io/badge/version-1.0.0-green.svg)
 
-A browser extension that tracks opponent cards in Ticket to Ride games on Board Game Arena. Built with TypeScript.
+A browser extension that tracks cards in games on [Board Game Arena](https://boardgamearena.com). Built with TypeScript.
 
-## Features
+## Supported games
+
+| Game | What you get |
+| --- | --- |
+| [Ticket to Ride](#ticket-to-ride) | Opponents' cards, both known and unknown |
+| [Serenity](#serenity) | Odds of each family coming out of the deck |
+
+## Ticket to Ride
 
 - 🎮 **Real-time card tracking** - Automatically tracks opponent cards as they draw and play
 - 🃏 **Visible vs Hidden cards** - Distinguishes between known (visible) and unknown (hidden) cards
@@ -14,33 +21,7 @@ A browser extension that tracks opponent cards in Ticket to Ride games on Board 
 - 📊 **Card tooltips** - Hover over player card icons to see their card breakdown with visual card images
 - 💬 **Console logging** - Real-time summaries in browser console for debugging
 
-## Serenity
-
-In Serenity games, a **Deck odds** table below the player panels shows, per family, how many cards have been seen, the chance that the next card is that family, and the chance that it shows up at least once more. Click a column header to sort by it, and again to reverse the order.
-
-## Installation
-
-### Chrome / Edge / Brave
-
-1. **Clone and setup**:
-   ```bash
-   git clone <repository-url>
-   cd ticket-to-ride-extension
-   npm install
-   npm run build
-   ```
-
-2. **Load extension**:
-   - Open `chrome://extensions/` (or `edge://extensions/`, `brave://extensions/`)
-   - Enable "Developer mode" (toggle in top-right)
-   - Click "Load unpacked"
-   - Select the `dist` folder
-
-3. **Verify**:
-   - Extension should appear as "Ticket to Ride Card Tracker"
-   - Make sure it's enabled
-
-## Usage
+### Usage
 
 1. **Join a Ticket to Ride game** on Board Game Arena
 2. **Open browser console** (F12 → Console tab)
@@ -57,6 +38,42 @@ In Serenity games, a **Deck odds** table below the player panels shows, per fami
    - When opponents draw cards: `📝 Log processed: { action: "draw_visible", cardColor: "red", ... }`
    - When they claim routes: Cards are automatically deducted
    - View summaries: `📊 Card summary: { Player2: { total: 8, known: 3, unknown: 5 } }`
+
+### How it works
+
+1. **Player Detection**: Extracts player information from the DOM
+2. **Log Observation**: Watches the game log for player actions using MutationObserver
+3. **Card Tracking**: Updates card counts based on:
+   - Drawing hidden cards → increases unknown count
+   - Drawing visible cards → increases specific color count
+   - Claiming routes → deducts cards (known first, then unknown)
+4. **Summary**: Provides real-time card count summaries
+
+## Serenity
+
+In Serenity games, a **Deck odds** table below the player panels shows, per family, how many cards have been seen, the chance that the next card is that family, and the chance that it shows up at least once more. Click a column header to sort by it, and again to reverse the order.
+
+## Installation
+
+### Chrome / Edge / Brave
+
+1. **Clone and setup**:
+   ```bash
+   git clone <repository-url>
+   cd ticket-to-ride-card-tracker
+   npm install
+   npm run build
+   ```
+
+2. **Load extension**:
+   - Open `chrome://extensions/` (or `edge://extensions/`, `brave://extensions/`)
+   - Enable "Developer mode" (toggle in top-right)
+   - Click "Load unpacked"
+   - Select the `dist` folder
+
+3. **Verify**:
+   - Extension should appear as "BGA Card Tracker"
+   - Make sure it's enabled
 
 ## Development
 
@@ -84,29 +101,25 @@ npm run format
 ### Project Structure
 ```
 src/
-├── content.ts              # Main content script
-├── background.ts           # Background service worker
-├── types.ts                # TypeScript types
-├── mocks/                  # Test fixtures
-│   ├── mockLogs.html
-│   └── mockPlayers.html
-└── utils/
-    ├── card-tracker.ts     # Card state management
-    ├── log-parser.ts       # Parse game log entries
-    ├── log-observer.ts     # Observe DOM mutations
-    ├── players.ts          # Extract player info
-    └── dom.ts              # DOM utilities
+├── background.ts           # Background service worker, shared
+└── games/
+    ├── ticket-to-ride/
+    │   ├── content.ts      # Content script entry point
+    │   ├── types.ts        # TypeScript types
+    │   ├── mocks/          # Test fixtures
+    │   ├── ui/             # Card tooltips
+    │   └── utils/          # Log parsing, players, card state
+    └── serenity/
+        ├── content.ts      # Content script entry point
+        ├── deck.ts         # Deck odds
+        └── panel.ts        # Odds table
 ```
 
-## How It Works
+### Adding a game
 
-1. **Player Detection**: Extracts player information from the DOM
-2. **Log Observation**: Watches the game log for player actions using MutationObserver
-3. **Card Tracking**: Updates card counts based on:
-   - Drawing hidden cards → increases unknown count
-   - Drawing visible cards → increases specific color count
-   - Claiming routes → deducts cards (known first, then unknown)
-4. **Summary**: Provides real-time card count summaries
+1. Create `src/games/<game>/` with a `content.ts` entry point
+2. Add it to `entry` in `webpack.config.js`
+3. Add a `content_scripts` block in `manifest.json` that matches the game's URL
 
 ## Troubleshooting
 
@@ -123,6 +136,7 @@ src/
 ### Players not detected
 - Wait for page to fully load (1 second delay)
 - Must be in active game, not lobby
+- This applies to Ticket to Ride only
 
 ## Tech Stack
 

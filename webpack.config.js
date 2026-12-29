@@ -7,7 +7,7 @@ module.exports = (env, argv) => {
 
   return {
     entry: {
-      content: './src/content.ts',
+      'ticket-to-ride': './src/games/ticket-to-ride/content.ts',
       background: './src/background.ts',
       serenity: './src/games/serenity/content.ts',
     },

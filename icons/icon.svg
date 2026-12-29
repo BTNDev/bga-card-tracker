@@ -2,48 +2,11 @@
   <!-- Background -->
   <rect width="128" height="128" rx="24" fill="#2196F3"/>
 
-  <!-- Train tracks -->
-  <g stroke="#FFD700" stroke-width="3" fill="none">
-    <line x1="20" y1="64" x2="108" y2="64"/>
-    <line x1="20" y1="74" x2="108" y2="74"/>
-    <!-- Cross ties -->
-    <line x1="25" y1="64" x2="25" y2="74"/>
-    <line x1="35" y1="64" x2="35" y2="74"/>
-    <line x1="45" y1="64" x2="45" y2="74"/>
-    <line x1="55" y1="64" x2="55" y2="74"/>
-    <line x1="65" y1="64" x2="65" y2="74"/>
-    <line x1="75" y1="64" x2="75" y2="74"/>
-    <line x1="85" y1="64" x2="85" y2="74"/>
-    <line x1="95" y1="64" x2="95" y2="74"/>
-    <line x1="103" y1="64" x2="103" y2="74"/>
+  <!-- Fanned cards -->
+  <g stroke="#424242" stroke-width="3">
+    <rect x="44" y="30" width="40" height="60" rx="6" fill="#FFF" transform="rotate(-20 64 110)"/>
+    <rect x="44" y="30" width="40" height="60" rx="6" fill="#FFD700" transform="rotate(20 64 110)"/>
+    <rect x="44" y="28" width="40" height="60" rx="6" fill="#E91E63"/>
   </g>
-
-  <!-- Train car -->
-  <g>
-    <!-- Main body -->
-    <rect x="40" y="35" width="48" height="20" rx="2" fill="#E91E63"/>
-    <rect x="40" y="35" width="48" height="5" fill="#C2185B"/>
-
-    <!-- Windows -->
-    <rect x="45" y="40" width="8" height="10" rx="1" fill="#FFF" opacity="0.9"/>
-    <rect x="58" y="40" width="8" height="10" rx="1" fill="#FFF" opacity="0.9"/>
-    <rect x="71" y="40" width="8" height="10" rx="1" fill="#FFF" opacity="0.9"/>
-
-    <!-- Wheels -->
-    <circle cx="50" cy="55" r="5" fill="#424242"/>
-    <circle cx="50" cy="55" r="2" fill="#757575"/>
-    <circle cx="78" cy="55" r="5" fill="#424242"/>
-    <circle cx="78" cy="55" r="2" fill="#757575"/>
-  </g>
-
-  <!-- Playing cards (bottom right) -->
-  <g transform="translate(75, 85)">
-    <!-- Card 3 (back) -->
-    <rect x="8" y="-2" width="20" height="28" rx="2" fill="#FFF" stroke="#424242" stroke-width="1.5" transform="rotate(10)"/>
-    <!-- Card 2 (middle) -->
-    <rect x="4" y="0" width="20" height="28" rx="2" fill="#FFF" stroke="#424242" stroke-width="1.5" transform="rotate(5)"/>
-    <!-- Card 1 (front) -->
-    <rect x="0" y="0" width="20" height="28" rx="2" fill="#FF5722" stroke="#424242" stroke-width="1.5"/>
-    <text x="10" y="17" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFF">🎴</text>
-  </g>
+  <path d="M64 44 L76 58 L64 72 L52 58 Z" fill="#FFF"/>
 </svg>

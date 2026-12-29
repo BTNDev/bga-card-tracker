@@ -1,7 +1,7 @@
 {
-  "name": "ticket-to-ride-extension",
+  "name": "bga-card-tracker",
   "version": "1.0.0",
-  "description": "Browser extension for ticket-to-ride site manipulation",
+  "description": "Browser extension that tracks cards in Board Game Arena games",
   "scripts": {
     "build": "node scripts/generateIcons.js && webpack --mode production",
     "build:dev": "node scripts/generateIcons.js && webpack --mode development",
