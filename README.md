@@ -14,6 +14,10 @@ A browser extension that tracks opponent cards in Ticket to Ride games on Board 
 - 📊 **Card tooltips** - Hover over player card icons to see their card breakdown with visual card images
 - 💬 **Console logging** - Real-time summaries in browser console for debugging
 
+## Serenity
+
+In Serenity games, a **Deck odds** table below the player panels shows, per family, how many cards have been seen, the chance that the next card is that family, and the chance that it shows up at least once more. Click a column header to sort by it, and again to reverse the order.
+
 ## Installation
 
 ### Chrome / Edge / Brave

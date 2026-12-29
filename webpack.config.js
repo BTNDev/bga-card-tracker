@@ -9,6 +9,7 @@ module.exports = (env, argv) => {
     entry: {
       content: './src/content.ts',
       background: './src/background.ts',
+      serenity: './src/games/serenity/content.ts',
     },
     module: {
       rules: [
