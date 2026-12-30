@@ -36,7 +36,7 @@ describe("serenity deck", () => {
   it("updates odds as cards are seen", () => {
     const odds = calculateOdds([2, 2, 2]);
 
-    expect(odds[1]).toMatchObject({ seen: 3, next: 0, again: 0 });
+    expect(odds[1]).toMatchObject({ remaining: 0, next: 0, again: 0 });
     expect(odds[0]!.next).toBeCloseTo(3 / 21);
   });
 

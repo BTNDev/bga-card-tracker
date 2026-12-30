@@ -51,7 +51,7 @@ A browser extension that tracks cards in games on [Board Game Arena](https://boa
 
 ## Serenity
 
-In Serenity games, a **Deck odds** table below the player panels shows, per family, how many cards have been seen, the chance that the next card is that family, and the chance that it shows up at least once more. Click a column header to sort by it, and again to reverse the order.
+In Serenity games, a **Deck odds** table below the player panels shows, per family, how many cards remain unseen, the chance that the next card is that family, and the chance that it shows up at least once more. Families are listed by increasing rarity, so those with the fewest cards remaining are at the bottom.
 
 ## Installation
 

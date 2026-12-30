@@ -30,7 +30,7 @@ export function tokenPosition(family: number): string {
 export interface FamilyOdds {
   family: number; // 1-8
   name: string;
-  seen: number;
+  remaining: number; // copies not yet revealed
   next: number; // chance that the next card is this family
   again: number; // chance that it shows up at least once more
 }
@@ -70,7 +70,7 @@ export function calculateOdds(revealed: number[]): FamilyOdds[] {
     return {
       family,
       name,
-      seen,
+      remaining,
       next: turnsLeft > 0 ? remaining / unseen : 0,
       again: 1 - none,
     };
